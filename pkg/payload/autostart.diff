@@ -1,0 +1,11 @@
+--- a/autostart
++++ b/autostart
+@@ -75,7 +75,7 @@ case $MODEVALUE in
+                 # echo "Starting SM with $SMCFG_NORMALMODE ." //commented for logging improvement RTC35965
+                 . /jci/scripts/start_normal_mode.sh
+                 nice -n 19 /jci/jci -b=libjci.so -c=com.jci.cpp.common.logging.Logger --args --config=/config/com/jci/cpp/common/logging/Logger.xml &
+-                sleep 1
++                # sleep 1   # cmu-re:no-sm-pause: SM starts without the 1 s logger head start
+                 $(/jci/scripts/get_board_type.sh)
+                 if [ $? = '2' ] ; then
+                     echo "sm start (sm_WCP.conf)"
